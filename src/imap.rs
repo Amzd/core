@@ -727,7 +727,7 @@ impl Imap {
                     available_post_msgs.push(message_id.clone());
 
                     // whether it fits download size limit
-                    if download_limit.is_none_or(|download_limit| size < download_limit) {
+                    if download_limit.is_none_or(|download_limit| size <= download_limit) {
                         download_later.push(message_id.clone());
                     }
                     largest_uid_skipped = Some(uid);
